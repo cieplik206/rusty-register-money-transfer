@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "描述",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "在订单后自动生成发票",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "适用于自动生成发票的情况",
+    "admin::app.configuration.index.sales.payment-methods.logo": "标志",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "建议尺寸：55 x 45 像素。",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "邮寄地址",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "汇款",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "允许客户通过银行转账或支票支付。",
+    "admin::app.configuration.index.sales.payment-methods.paid": "已支付",
+    "admin::app.configuration.index.sales.payment-methods.pending": "待处理",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "待处理付款",
+    "admin::app.configuration.index.sales.payment-methods.processing": "处理中",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "设置发票生成后的状态",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "设置发票生成后的订单状态",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "排序",
+    "admin::app.configuration.index.sales.payment-methods.status": "状态",
+    "admin::app.configuration.index.sales.payment-methods.title": "标题"
+}

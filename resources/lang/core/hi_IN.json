@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "विवरण",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "ऑर्डर देने के बाद स्वचालित रूप से चालान बनाएं",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "स्वचालित रूप से चालान बनाने के लिए लागू होने पर",
+    "admin::app.configuration.index.sales.payment-methods.logo": "लोगो",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "अनुशंसित आकार: 55 x 45 पिक्सेल।",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "चेक भेजें",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "मनी ट्रांसफर",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "ग्राहकों को बैंक ट्रांसफ़र या चेक से भुगतान करने दें।",
+    "admin::app.configuration.index.sales.payment-methods.paid": "भुगतान किया हुआ",
+    "admin::app.configuration.index.sales.payment-methods.pending": "लंबित",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "लंबित भुगतान",
+    "admin::app.configuration.index.sales.payment-methods.processing": "प्रसंस्करण",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "चालान बनाने के बाद चालान स्थिति सेट करें",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "चालान बनाने के बाद आदेश स्थिति सेट करें",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "क्रमबद्ध क्रम",
+    "admin::app.configuration.index.sales.payment-methods.status": "स्थिति",
+    "admin::app.configuration.index.sales.payment-methods.title": "शीर्षक"
+}

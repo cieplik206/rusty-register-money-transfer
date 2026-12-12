@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "Descripció",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "Generar automàticament la factura després de realitzar una comanda",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "Aplicable si es permet la generació automàtica de factures",
+    "admin::app.configuration.index.sales.payment-methods.logo": "Logotip",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "Mida recomanada: 55 x 45 píxels.",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "Enviar xec a",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "Transferència de diners",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "Permet que els clients paguin per transferència bancària o xec.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "Pagat",
+    "admin::app.configuration.index.sales.payment-methods.pending": "Pendent",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "Pagament pendent",
+    "admin::app.configuration.index.sales.payment-methods.processing": "Processant",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "Establir l'estat de la factura després de crear-la a",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "Establir l'estat de la comanda després de crear la factura a",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "Ordre de classificació",
+    "admin::app.configuration.index.sales.payment-methods.status": "Estat",
+    "admin::app.configuration.index.sales.payment-methods.title": "Títol"
+}

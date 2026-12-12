@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "תיאור",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "יצירת חשבונית באופן אוטומטי לאחר ביצוע הזמנה",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "ניתן להחיל אם יצירת חשבונית אוטומטית מופעלת",
+    "admin::app.configuration.index.sales.payment-methods.logo": "לוגו",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "גודל מומלץ: 55 x 45 פיקסלים.",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "שליחת צק ל",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "העברת כספים",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "אפשר ללקוחות לשלם בהעברה בנקאית או בהמחאה.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "שולם",
+    "admin::app.configuration.index.sales.payment-methods.pending": "ממתין",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "תשלום ממתין",
+    "admin::app.configuration.index.sales.payment-methods.processing": "מעבד",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "הגדר את מצב החשבונית לאחר יצירת החשבונית ל",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "הגדר את מצב ההזמנה לאחר יצירת החשבונית ל",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "סדר מיון",
+    "admin::app.configuration.index.sales.payment-methods.status": "סטטוס",
+    "admin::app.configuration.index.sales.payment-methods.title": "כותרת"
+}

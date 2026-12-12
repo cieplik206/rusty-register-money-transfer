@@ -1,0 +1,13 @@
+{
+    "title": "Money Transfer",
+    "panel": {
+        "title": "Money transfer",
+        "description": "The shopper pays by a manual bank transfer. Nothing here confirms the payment: check the shop's bank account, then mark the invoice paid.",
+        "reference": "Transfer title",
+        "amount": "Amount due",
+        "awaiting": "Awaiting the transfer",
+        "paid": "Invoice paid",
+        "instructions": "Transfer instructions",
+        "no-instructions": "No transfer instructions are configured for this channel."
+    }
+}

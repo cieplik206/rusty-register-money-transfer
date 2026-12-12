@@ -1,0 +1,45 @@
+[package]
+name = "rusty-register-money-transfer"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = "Manual money transfer for Rusty Register: an offline checkout method that shows the shop's transfer instructions and leaves confirming the payment to the shop."
+license = "MIT"
+repository = "https://github.com/cieplik206/rusty-register-money-transfer"
+documentation = "https://docs.rs/rusty-register-money-transfer"
+readme = "README.md"
+keywords = ["bank-transfer", "payments", "ecommerce", "rusty-register", "bagisto"]
+categories = ["web-programming", "finance"]
+include = [
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/build.rs",
+    "/README.md",
+    "/LICENSE",
+    "/LICENSE-BAGISTO.md",
+    "/NOTICE.md",
+    "/src/**",
+    "/resources/**",
+    "/public/**",
+    "/examples/**",
+]
+
+[workspace]
+members = ["."]
+exclude = ["host"]
+
+[dependencies]
+# The storefront core with its payment gateway registry (`rusty_register::payment::gateways`).
+rusty-register = { version = "0.1.0", git = "https://github.com/cieplik206/rusty-register.git", branch = "main" }
+laravel-rust = { version = "0.3", default-features = false, features = ["database-postgres"] }
+serde_json = "1"
+tracing = "0.1"
+
+[dev-dependencies]
+laravel-rust = { version = "0.3", default-features = false, features = ["database-postgres", "minijinja"] }
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

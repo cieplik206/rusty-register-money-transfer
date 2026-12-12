@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "Beschreibung",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "Automatisch eine Rechnung nach Bestellung erstellen",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "Gilt, wenn die automatische Rechnungserstellung aktiviert ist",
+    "admin::app.configuration.index.sales.payment-methods.logo": "Logo",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "Empfohlene Größe: 55 x 45 Pixel.",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "Scheck senden an",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "Geldüberweisung",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "Kunden per Banküberweisung oder Scheck bezahlen lassen.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "Bezahlt",
+    "admin::app.configuration.index.sales.payment-methods.pending": "Ausstehend",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "Ausstehende Zahlung",
+    "admin::app.configuration.index.sales.payment-methods.processing": "In Bearbeitung",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "Den Rechnungsstatus nach Erstellung der Rechnung auf",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "Den Bestellstatus nach Erstellung der Rechnung auf",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "Sortierreihenfolge",
+    "admin::app.configuration.index.sales.payment-methods.status": "Status",
+    "admin::app.configuration.index.sales.payment-methods.title": "Titel"
+}

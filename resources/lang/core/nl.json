@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "Beschrijving",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "Automatisch een factuur genereren na het plaatsen van een bestelling",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "Van toepassing als automatisch factuur genereren is ingeschakeld",
+    "admin::app.configuration.index.sales.payment-methods.logo": "Logo",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "Aanbevolen formaat: 55 x 45 pixels.",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "Stuur cheque naar",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "Geldoverdracht",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "Klanten laten betalen via bankoverschrijving of cheque.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "Betaald",
+    "admin::app.configuration.index.sales.payment-methods.pending": "In behandeling",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "Betaling in behandeling",
+    "admin::app.configuration.index.sales.payment-methods.processing": "Verwerken",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "Stel de factuurstatus in na het aanmaken van de factuur op",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "Stel de bestellingsstatus in na het aanmaken van de factuur op",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "Sorteervolgorde",
+    "admin::app.configuration.index.sales.payment-methods.status": "Status",
+    "admin::app.configuration.index.sales.payment-methods.title": "Titel"
+}

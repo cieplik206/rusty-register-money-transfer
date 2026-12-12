@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "Açıklama",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "Sipariş verildikten sonra faturayı otomatik olarak oluştur",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "Otomatik fatura oluşturma etkinse uygulanır",
+    "admin::app.configuration.index.sales.payment-methods.logo": "Logo",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "Önerilen boyut: 55 x 45 piksel.",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "Çeki Gönder",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "Havale",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "Müşterilerin banka havalesi veya çekle ödemesine izin verin.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "Ödendi",
+    "admin::app.configuration.index.sales.payment-methods.pending": "Beklemede",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "Bekleyen Ödeme",
+    "admin::app.configuration.index.sales.payment-methods.processing": "İşleniyor",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "Fatura oluşturulduktan sonra fatura durumunu ayarla",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "Fatura oluşturulduktan sonra sipariş durumunu ayarla",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "Sıralama Sırası",
+    "admin::app.configuration.index.sales.payment-methods.status": "Durum",
+    "admin::app.configuration.index.sales.payment-methods.title": "Başlık"
+}

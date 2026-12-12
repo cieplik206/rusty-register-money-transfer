@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "توضیحات",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "به طور خودکار فاکتور را بعد از ثبت سفارش ایجاد کنید",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "قابل اجرا در صورت فعال بودن ایجاد خودکار فاکتور",
+    "admin::app.configuration.index.sales.payment-methods.logo": "لوگو",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "اندازهٔ پیشنهادی: 55 x 45 پیکسل.",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "ارسال چک به",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "انتقال وجه",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "به مشتریان اجازه دهید با انتقال بانکی یا چک بپردازند.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "پرداخت شده",
+    "admin::app.configuration.index.sales.payment-methods.pending": "در انتظار",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "پرداخت در انتظار",
+    "admin::app.configuration.index.sales.payment-methods.processing": "در حال پردازش",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "وضعیت فاکتور را پس از ایجاد فاکتور تنظیم کنید به",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "وضعیت سفارش را پس از ایجاد فاکتور تنظیم کنید به",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "ترتیب مرتب سازی",
+    "admin::app.configuration.index.sales.payment-methods.status": "وضعیت",
+    "admin::app.configuration.index.sales.payment-methods.title": "عنوان"
+}

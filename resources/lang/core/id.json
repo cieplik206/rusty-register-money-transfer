@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "Deskripsi",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "Secara otomatis menghasilkan faktur setelah melakukan pesanan",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "Berlaku jika pembuatan faktur otomatis diaktifkan",
+    "admin::app.configuration.index.sales.payment-methods.logo": "Logo",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "Ukuran yang disarankan: 55 x 45 piksel.",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "Kirim Cek ke",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "Transfer Uang",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "Izinkan pelanggan membayar lewat transfer bank atau cek.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "Telah Dibayar",
+    "admin::app.configuration.index.sales.payment-methods.pending": "Menunggu",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "Pembayaran Menunggu",
+    "admin::app.configuration.index.sales.payment-methods.processing": "Proses",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "Setel status faktur setelah membuat faktur ke",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "Setel status pesanan setelah membuat faktur ke",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "Urutan Pengurutan",
+    "admin::app.configuration.index.sales.payment-methods.status": "Status",
+    "admin::app.configuration.index.sales.payment-methods.title": "Judul"
+}

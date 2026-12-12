@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "Опис",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "Автоматично генерувати рахунок після оформлення замовлення",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "Застосовно, якщо включено автоматичне генерування рахунку",
+    "admin::app.configuration.index.sales.payment-methods.logo": "Логотип",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "Рекомендований розмір: 55 x 45 пікселів.",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "Адреса для відправки чека",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "Грошовий переказ",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "Дозволити клієнтам платити банківським переказом або чеком.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "Оплачено",
+    "admin::app.configuration.index.sales.payment-methods.pending": "Очікується",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "Очікується оплата",
+    "admin::app.configuration.index.sales.payment-methods.processing": "Обробка",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "Встановити статус рахунку після створення рахунку на",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "Встановити статус замовлення після створення рахунку на",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "Порядок сортування",
+    "admin::app.configuration.index.sales.payment-methods.status": "Статус",
+    "admin::app.configuration.index.sales.payment-methods.title": "Назва"
+}

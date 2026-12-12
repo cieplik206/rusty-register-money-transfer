@@ -1,0 +1,13 @@
+{
+    "title": "Przelew bankowy",
+    "panel": {
+        "title": "Przelew ręczny",
+        "description": "Klient płaci ręcznym przelewem bankowym. Nic tutaj nie potwierdza wpłaty: sprawdź rachunek sklepu, a następnie oznacz fakturę jako opłaconą.",
+        "reference": "Tytuł przelewu",
+        "amount": "Kwota do zapłaty",
+        "awaiting": "Oczekuje na przelew",
+        "paid": "Faktura opłacona",
+        "instructions": "Instrukcje przelewu",
+        "no-instructions": "Dla tego kanału nie skonfigurowano instrukcji przelewu."
+    }
+}

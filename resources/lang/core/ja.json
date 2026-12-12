@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "説明",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "注文後に自動的に請求書を生成する",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "自動請求書生成が有効な場合に適用されます",
+    "admin::app.configuration.index.sales.payment-methods.logo": "ロゴ",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "推奨サイズ：55 x 45 ピクセル。",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "送付先",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "送金",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "銀行振込または小切手で支払えるようにします。",
+    "admin::app.configuration.index.sales.payment-methods.paid": "支払済み",
+    "admin::app.configuration.index.sales.payment-methods.pending": "保留中",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "保留中の支払い",
+    "admin::app.configuration.index.sales.payment-methods.processing": "処理中",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "請求書作成後の請求書ステータスを設定する",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "請求書作成後の注文ステータスを設定する",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "並べ替え順",
+    "admin::app.configuration.index.sales.payment-methods.status": "ステータス",
+    "admin::app.configuration.index.sales.payment-methods.title": "タイトル"
+}

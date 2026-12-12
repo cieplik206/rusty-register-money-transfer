@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "Maelezo",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "Tengeneza faktura kiotomatiki baada ya kuweka oda",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "Inatumika ikiwa utengenezaji wa faktura kiotomatiki umewashwa",
+    "admin::app.configuration.index.sales.payment-methods.logo": "Nembo",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "Azimio la picha linapaswa kuwa kama 55px X 45px",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "Tuma Cheki kwa",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "Uhamisho wa Fedha",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "Uhamisho wa fedha kutoka kwa mtu au akaunti moja hadi nyingine, mara nyingi kielektroniki, kwa madhumuni mbalimbali kama miamala au utumaji pesa.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "Imelipwa",
+    "admin::app.configuration.index.sales.payment-methods.pending": "Inasubiri",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "Inasubiri Malipo",
+    "admin::app.configuration.index.sales.payment-methods.processing": "Inachakatwa",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "Weka hali ya faktura baada ya kuunda faktura kuwa",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "Weka hali ya oda baada ya kuunda faktura kuwa",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "Mpangilio",
+    "admin::app.configuration.index.sales.payment-methods.status": "Hali",
+    "admin::app.configuration.index.sales.payment-methods.title": "Kichwa"
+}

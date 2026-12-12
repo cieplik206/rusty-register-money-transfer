@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "Description",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "Générer automatiquement la facture après avoir passé une commande",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "Applicable si la génération automatique de facture est activée",
+    "admin::app.configuration.index.sales.payment-methods.logo": "Logo",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "Taille recommandée : 55 x 45 pixels.",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "Envoyer le chèque à",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "Virement bancaire",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "Permettre aux clients de payer par virement bancaire ou par chèque.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "Payé",
+    "admin::app.configuration.index.sales.payment-methods.pending": "En attente",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "Paiement en attente",
+    "admin::app.configuration.index.sales.payment-methods.processing": "En cours de traitement",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "Définir le statut de la facture après sa création sur",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "Définir le statut de la commande après la création de la facture sur",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "Ordre de tri",
+    "admin::app.configuration.index.sales.payment-methods.status": "Statut",
+    "admin::app.configuration.index.sales.payment-methods.title": "Titre"
+}

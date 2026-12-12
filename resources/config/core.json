@@ -1,0 +1,109 @@
+{
+    "key": "sales.payment_methods.moneytransfer",
+    "name": "admin::app.configuration.index.sales.payment-methods.money-transfer",
+    "info": "admin::app.configuration.index.sales.payment-methods.money-transfer-info",
+    "sort": 9,
+    "fields": [
+        {
+            "name": "active",
+            "title": "admin::app.configuration.index.sales.payment-methods.status",
+            "type": "boolean",
+            "channel_based": true,
+            "locale_based": false
+        },
+        {
+            "name": "title",
+            "title": "admin::app.configuration.index.sales.payment-methods.title",
+            "type": "text",
+            "depends": "active:1",
+            "validation": "required_if:active,1",
+            "channel_based": true,
+            "locale_based": true
+        },
+        {
+            "name": "description",
+            "title": "admin::app.configuration.index.sales.payment-methods.description",
+            "type": "textarea",
+            "depends": "active:1",
+            "channel_based": true,
+            "locale_based": true
+        },
+        {
+            "name": "image",
+            "title": "admin::app.configuration.index.sales.payment-methods.logo",
+            "type": "image",
+            "info": "admin::app.configuration.index.sales.payment-methods.logo-information",
+            "depends": "active:1",
+            "channel_based": true,
+            "locale_based": false,
+            "validation": "mimes:bmp,jpeg,jpg,png,webp"
+        },
+        {
+            "name": "generate_invoice",
+            "title": "admin::app.configuration.index.sales.payment-methods.generate-invoice",
+            "type": "boolean",
+            "depends": "active:1",
+            "channel_based": true,
+            "locale_based": false
+        },
+        {
+            "name": "invoice_status",
+            "depends": "active:1",
+            "title": "admin::app.configuration.index.sales.payment-methods.set-invoice-status",
+            "type": "select",
+            "options": [
+                {
+                    "title": "admin::app.configuration.index.sales.payment-methods.pending",
+                    "value": "pending"
+                },
+                {
+                    "title": "admin::app.configuration.index.sales.payment-methods.paid",
+                    "value": "paid"
+                }
+            ],
+            "info": "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable",
+            "channel_based": true,
+            "locale_based": false
+        },
+        {
+            "name": "order_status",
+            "title": "admin::app.configuration.index.sales.payment-methods.set-order-status",
+            "type": "select",
+            "depends": "active:1",
+            "options": [
+                {
+                    "title": "admin::app.configuration.index.sales.payment-methods.pending",
+                    "value": "pending"
+                },
+                {
+                    "title": "admin::app.configuration.index.sales.payment-methods.pending-payment",
+                    "value": "pending_payment"
+                },
+                {
+                    "title": "admin::app.configuration.index.sales.payment-methods.processing",
+                    "value": "processing"
+                }
+            ],
+            "info": "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable",
+            "channel_based": true,
+            "locale_based": false
+        },
+        {
+            "name": "mailing_address",
+            "title": "admin::app.configuration.index.sales.payment-methods.mailing-address",
+            "type": "textarea",
+            "depends": "active:1",
+            "channel_based": true,
+            "locale_based": false
+        },
+        {
+            "name": "sort",
+            "title": "admin::app.configuration.index.sales.payment-methods.sort-order",
+            "type": "number",
+            "depends": "active:1",
+            "validation": "required_if:active,1|integer|min:1",
+            "channel_based": true,
+            "locale_based": false
+        }
+    ]
+}

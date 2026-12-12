@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "Opis",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "Automatycznie generuj fakturę po złożeniu zamówienia",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "Dotyczy, jeśli włączono automatyczne generowanie faktury",
+    "admin::app.configuration.index.sales.payment-methods.logo": "Logo",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "Zalecany rozmiar: 55 x 45 pikseli.",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "Wyślij czek na adres",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "Przelew tradycyjny",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "Pozwól klientom płacić przelewem bankowym lub czekiem.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "Opłacone",
+    "admin::app.configuration.index.sales.payment-methods.pending": "Oczekujące",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "Oczekująca płatność",
+    "admin::app.configuration.index.sales.payment-methods.processing": "Przetwarzanie",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "Ustaw status faktury po utworzeniu faktury na",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "Ustaw status zamówienia po utworzeniu faktury na",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "Kolejność sortowania",
+    "admin::app.configuration.index.sales.payment-methods.status": "Status",
+    "admin::app.configuration.index.sales.payment-methods.title": "Tytuł"
+}

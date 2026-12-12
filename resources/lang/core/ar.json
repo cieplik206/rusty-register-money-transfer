@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "الوصف",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "توليد الفاتورة تلقائيًا بعد تقديم الطلب",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "قابلة للتطبيق إذا تم تمكين توليد الفاتورة تلقائيًا",
+    "admin::app.configuration.index.sales.payment-methods.logo": "الشعار",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "الحجم المُوصى به: 55 x 45 بكسل.",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "إرسال الشيك إلى",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "تحويل الأموال",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "السماح للعملاء بالدفع عبر التحويل البنكي أو بشيك.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "مدفوع",
+    "admin::app.configuration.index.sales.payment-methods.pending": "معلق",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "دفع معلق",
+    "admin::app.configuration.index.sales.payment-methods.processing": "معالجة",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "تعيين حالة الفاتورة بعد إنشاء الفاتورة إلى",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "تعيين حالة الطلب بعد إنشاء الفاتورة إلى",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "ترتيب الفرز",
+    "admin::app.configuration.index.sales.payment-methods.status": "الحالة",
+    "admin::app.configuration.index.sales.payment-methods.title": "العنوان"
+}

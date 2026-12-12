@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "Description",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "Automatically generate the invoice after placing an order",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "Applicable if automatic generate invoice is enabled",
+    "admin::app.configuration.index.sales.payment-methods.logo": "Logo",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "Dimensiune recomandată: 55 x 45 pixeli.",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "Send Check to",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "Money Transfer",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "Permite clienților să plătească prin transfer bancar sau cec.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "Paid",
+    "admin::app.configuration.index.sales.payment-methods.pending": "Pending",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "Pending Payment",
+    "admin::app.configuration.index.sales.payment-methods.processing": "Processing",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "Set the invoice status after creating the invoice to",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "Set the order status after creating the invoice to",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "Sort Order",
+    "admin::app.configuration.index.sales.payment-methods.status": "Status",
+    "admin::app.configuration.index.sales.payment-methods.title": "Title"
+}

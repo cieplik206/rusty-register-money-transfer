@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "Описание",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "Автоматически генерировать счет после размещения заказа",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "Применимо, если включена автоматическая генерация счета",
+    "admin::app.configuration.index.sales.payment-methods.logo": "Логотип",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "Рекомендуемый размер: 55 x 45 пикселей.",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "Отправить чек на",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "Денежный перевод",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "Разрешить клиентам оплачивать банковским переводом или чеком.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "Оплачено",
+    "admin::app.configuration.index.sales.payment-methods.pending": "В ожидании",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "Ожидающий платеж",
+    "admin::app.configuration.index.sales.payment-methods.processing": "Обработка",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "Установить статус счета после создания счета на",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "Установить статус заказа после создания счета на",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "Порядок сортировки",
+    "admin::app.configuration.index.sales.payment-methods.status": "Статус",
+    "admin::app.configuration.index.sales.payment-methods.title": "Название"
+}

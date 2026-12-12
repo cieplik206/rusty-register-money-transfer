@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "Descripción",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "Generar automáticamente la factura después de realizar un pedido",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "Aplicable si se habilita la generación automática de facturas",
+    "admin::app.configuration.index.sales.payment-methods.logo": "Logo",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "Tamaño recomendado: 55 x 45 píxeles.",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "Enviar cheque a",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "Transferencia de dinero",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "Permitir a los clientes pagar por transferencia bancaria o cheque.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "Pagado",
+    "admin::app.configuration.index.sales.payment-methods.pending": "Pendiente",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "Pago pendiente",
+    "admin::app.configuration.index.sales.payment-methods.processing": "Procesando",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "Establecer el estado de la factura después de crearla a",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "Establecer el estado del pedido después de crear la factura a",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "Orden de clasificación",
+    "admin::app.configuration.index.sales.payment-methods.status": "Estado",
+    "admin::app.configuration.index.sales.payment-methods.title": "Título"
+}

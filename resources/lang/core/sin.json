@@ -1,0 +1,19 @@
+{
+    "admin::app.configuration.index.sales.payment-methods.description": "විස්තර",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice": "ආදේශය ඉදිරිපත් කිරීමෙන් පසු ස්වයංක්‍රීයව බිල්පත ජනනය කරන්න",
+    "admin::app.configuration.index.sales.payment-methods.generate-invoice-applicable": "ස්වයංක්‍රීය බිල්පත ජනනය කිරීම සක්‍රීය නම් යෝජනීයයි",
+    "admin::app.configuration.index.sales.payment-methods.logo": "ලෝගෝ",
+    "admin::app.configuration.index.sales.payment-methods.logo-information": "නිර්දේශිත ප්‍රමාණය: 55 x 45 පික්සල.",
+    "admin::app.configuration.index.sales.payment-methods.mailing-address": "සඳහා පරිසරය යවන්න",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer": "මුදල් මාරු",
+    "admin::app.configuration.index.sales.payment-methods.money-transfer-info": "පාරිභෝගිකයන්ට බැංකු මාරුවෙන් හෝ චෙක්පතකින් ගෙවීමට ඉඩ දෙන්න.",
+    "admin::app.configuration.index.sales.payment-methods.paid": "ගෙවූව",
+    "admin::app.configuration.index.sales.payment-methods.pending": "ඉල්ලා සිටීම",
+    "admin::app.configuration.index.sales.payment-methods.pending-payment": "ඉල්ලා සිටින ගෙවීම",
+    "admin::app.configuration.index.sales.payment-methods.processing": "සංස්කරණය කිරීම",
+    "admin::app.configuration.index.sales.payment-methods.set-invoice-status": "බිල්පත සාදන්නාට පසුව බිල්පතේ තත්වය සකස් කරන්න",
+    "admin::app.configuration.index.sales.payment-methods.set-order-status": "බිල්පත සාදන්නාට පසුව ඇණවුමේ තත්වය සකස් කරන්න",
+    "admin::app.configuration.index.sales.payment-methods.sort-order": "අනුක්රමයේ අනුක්‍රමය",
+    "admin::app.configuration.index.sales.payment-methods.status": "තත්වය",
+    "admin::app.configuration.index.sales.payment-methods.title": "මාතෘකාව"
+}
