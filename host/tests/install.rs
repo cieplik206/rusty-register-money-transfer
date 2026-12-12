@@ -15,12 +15,25 @@ use rusty_register_money_transfer::CODE;
 use rusty_register_money_transfer::settings::SECTION_KEY;
 use serde_json::Value;
 
-use support::{INSTRUCTIONS, Shopper, admin_session, method_of, orders, page_props, product, transactions_of};
+use support::{
+    INSTRUCTIONS, OTHER, OtherMethodProvider, Shopper, admin_session, method_of, orders, page_props, product,
+    transactions_of,
+};
 
 fn host(envs: &[(&str, &str)]) -> Application {
+    host_with(envs, false)
+}
+
+/// The host, with the tests' own second method beside the plugin when `other` is set.
+fn host_with(envs: &[(&str, &str)], other: bool) -> Application {
     let database = std::env::var("TEST_DATABASE_URL").ok();
 
     host::configure()
+        .with_providers(|providers| {
+            if other {
+                providers.add(OtherMethodProvider);
+            }
+        })
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_envs(database.iter().map(|url| ("DATABASE_URL", url.as_str())))
         .with_envs([
@@ -51,6 +64,11 @@ fn installed() -> Application {
     host(&[])
 }
 
+/// As installed, beside the tests' own second method.
+fn installed_with_other() -> Application {
+    host_with(&[], true)
+}
+
 /// Enabled, with transfer instructions.
 fn enabled() -> Application {
     host(&[
@@ -64,18 +82,39 @@ async fn the_installed_plugin_stays_out_of_checkout_until_enabled(app: Applicati
     let product = product(&app, "simple", "19.99").await?;
     let shopper = Shopper::new(&app);
 
+    // The core ships no method, and the plugin is off: checkout offers nothing, refuses the
+    // plugin's method and one the core used to ship, and places no order.
     let listed = shopper.prepare(&product).await?;
-    assert!(!listed.iter().any(|code| code == CODE), "{listed:?}");
+    assert!(listed.is_empty(), "{listed:?}");
+    shopper.choose(CODE).await.assert_status(403);
+    shopper.choose("cashondelivery").await.assert_status(403);
+    shopper.submit().await;
+    assert!(Order::query().first().await?.is_none(), "no order without a method");
+
+    println!("EVIDENCE scenario=host-disabled methods=0 orders=0");
+
+    Ok(())
+}
+
+#[laravel::test(app = installed_with_other)]
+async fn the_installed_plugin_leaves_another_method_alone(app: Application) -> laravel::Result<()> {
+    let product = product(&app, "simple", "19.99").await?;
+    let shopper = Shopper::new(&app);
+
+    let listed = shopper.prepare(&product).await?;
+    assert_eq!(listed, [OTHER], "only the other method");
     shopper.choose(CODE).await.assert_status(403);
 
-    shopper.choose("cashondelivery").await.assert_ok();
+    shopper.choose(OTHER).await.assert_ok();
     let next = shopper.place_order().await;
-    assert!(next.contains("/checkout/onepage/success"), "{next}");
-    let order = Order::query().first().await?.expect("the order is placed");
+    assert!(next.ends_with("/checkout/onepage/success"), "{next}");
+    let placed = orders().await?;
+    assert_eq!(placed.len(), 1);
+    assert_eq!(method_of(&placed[0]).await?.as_deref(), Some(OTHER));
     println!(
-        "EVIDENCE scenario=host-disabled order=#{} status={}",
-        order.increment_id,
-        order.status.unwrap_or_default()
+        "EVIDENCE scenario=host-other order=#{} method={OTHER} status={}",
+        placed[0].increment_id,
+        placed[0].status.clone().unwrap_or_default()
     );
 
     Ok(())

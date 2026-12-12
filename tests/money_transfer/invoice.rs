@@ -5,7 +5,9 @@ use laravel::testing::prelude::*;
 use rusty_register::models::sales::Order;
 use rusty_register_money_transfer::{CODE, invoice};
 
-use crate::support::{Shopper, enabled, invoices_of, method_of, orders, product, set_config, transactions_of};
+use crate::support::{
+    OTHER, Shopper, enabled, enabled_with_other, invoices_of, method_of, orders, product, set_config, transactions_of,
+};
 
 async fn order_paid_with(app: &Application, method: &str) -> laravel::Result<Order> {
     let product = product(app, "simple", "50.00").await?;
@@ -73,13 +75,45 @@ async fn an_invoiced_transfer_order_awaits_payment_by_default(app: Application) 
     Ok(())
 }
 
-#[laravel::test(app = enabled)]
+#[laravel::test(app = enabled_with_other)]
 async fn orders_of_other_methods_are_not_invoiced_by_the_plugin(app: Application) -> laravel::Result<()> {
-    set_config(&[("sales.payment_methods.moneytransfer.generate_invoice", "1")]).await?;
+    set_config(&[
+        ("sales.payment_methods.moneytransfer.generate_invoice", "1"),
+        ("sales.payment_methods.moneytransfer.order_status", "processing"),
+    ])
+    .await?;
 
-    let order = order_paid_with(&app, "cashondelivery").await?;
+    let order = order_paid_with(&app, OTHER).await?;
 
-    assert!(invoices_of(&order).await?.is_empty());
+    assert!(
+        invoices_of(&order).await?.is_empty(),
+        "the plugin invoices its own orders only"
+    );
+    assert_eq!(
+        order.status.as_deref(),
+        Some(Order::STATUS_PENDING),
+        "and leaves their state"
+    );
+
+    assert!(transactions_of(&order).await?.is_empty());
+
+    // The same channel does invoice a transfer order, so the setting is on.
+    let product = product(&app, "simple", "20.00").await?;
+    let shopper = Shopper::new(&app);
+    shopper.checkout_with(&product, CODE).await?;
+    shopper.place_order().await;
+    let placed = orders().await?;
+    assert_eq!(placed.len(), 2);
+    let transfer = placed
+        .iter()
+        .find(|placed| placed.id != order.id)
+        .expect("the transfer order");
+    assert_eq!(method_of(transfer).await?.as_deref(), Some(CODE));
+    assert_eq!(invoices_of(transfer).await?.len(), 1);
+    assert!(
+        invoices_of(&order).await?.is_empty(),
+        "still no invoice for the other method's order"
+    );
 
     Ok(())
 }

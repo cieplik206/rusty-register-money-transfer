@@ -1,13 +1,20 @@
 //! When checkout offers money transfer: off when installed and when disabled, never without
 //! transfer instructions, never on a channel that switches it off, and always checked before the
-//! method is listed or accepted.
+//! method is listed or accepted. The core ships no method of its own, so a storefront whose only
+//! payment plugin is off offers nothing, and refuses any method it is sent.
 
 use laravel::testing::prelude::*;
 use rusty_register::payment::gateways;
 use rusty_register::support::core::config;
 use rusty_register_money_transfer::CODE;
 
-use crate::support::{INSTRUCTIONS, Shopper, disabled, enabled, installed, product, set_config, without_instructions};
+use crate::support::{
+    INSTRUCTIONS, OTHER, Shopper, disabled, disabled_with_other, enabled, enabled_with_other, installed, method_of,
+    orders, product, set_config, without_instructions,
+};
+
+/// A method no package registers: one the core used to ship.
+const UNREGISTERED: &str = "cashondelivery";
 
 async fn listed(app: &Application) -> laravel::Result<(Shopper<'_>, Vec<String>)> {
     let product = product(app, "simple", "25.00").await?;
@@ -20,12 +27,12 @@ async fn listed(app: &Application) -> laravel::Result<(Shopper<'_>, Vec<String>)
 async fn offers_nothing(app: &Application) -> laravel::Result<()> {
     let (shopper, listed) = listed(app).await?;
 
-    assert!(!listed.iter().any(|code| code == CODE), "{listed:?}");
-    assert!(
-        listed.iter().any(|code| code == "cashondelivery"),
-        "the core's own methods stay: {listed:?}"
-    );
+    assert!(listed.is_empty(), "no method without an enabled one: {listed:?}");
     shopper.choose(CODE).await.assert_status(403);
+    shopper.choose(UNREGISTERED).await.assert_status(403);
+
+    shopper.submit().await;
+    assert!(orders().await?.is_empty(), "no order without a method");
 
     Ok(())
 }
@@ -133,6 +140,39 @@ async fn the_plugin_serves_its_own_image(app: Application) -> laravel::Result<()
         .await
         .assert_ok()
         .assert_header("content-type", "image/png");
+
+    Ok(())
+}
+
+#[laravel::test(app = disabled_with_other)]
+async fn a_disabled_plugin_leaves_other_methods_alone(app: Application) -> laravel::Result<()> {
+    let (shopper, listed) = listed(&app).await?;
+    assert_eq!(listed, [OTHER], "only the other method");
+
+    shopper.choose(CODE).await.assert_status(403);
+    shopper.choose(UNREGISTERED).await.assert_status(403);
+    shopper.choose(OTHER).await.assert_ok();
+
+    let next = shopper.place_order().await;
+    assert!(next.ends_with("/checkout/onepage/success"), "{next}");
+    let placed = orders().await?;
+    assert_eq!(placed.len(), 1);
+    assert_eq!(method_of(&placed[0]).await?.as_deref(), Some(OTHER));
+
+    Ok(())
+}
+
+#[laravel::test(app = enabled_with_other)]
+async fn the_method_is_listed_beside_other_methods_by_its_sort(app: Application) -> laravel::Result<()> {
+    let (shopper, listed) = listed(&app).await?;
+    assert_eq!(
+        listed,
+        [OTHER, CODE],
+        "by sort: the other method's 1, then the plugin's 8"
+    );
+
+    shopper.choose(UNREGISTERED).await.assert_status(403);
+    shopper.choose(CODE).await.assert_ok();
 
     Ok(())
 }

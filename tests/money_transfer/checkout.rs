@@ -2,6 +2,7 @@
 //! the storefront's success page, waiting for the transfer, with the instructions on the order.
 
 use laravel::testing::prelude::*;
+use rusty_register::models::checkout::{Cart, CartItem};
 use rusty_register::models::sales::Order;
 use rusty_register::payment::{self, gateways};
 use rusty_register_money_transfer::CODE;
@@ -88,9 +89,11 @@ async fn a_product_bought_now_is_paid_by_transfer(app: Application) -> laravel::
     assert!(listed.iter().any(|code| code == CODE), "{listed:?}");
     shopper.choose(CODE).await.assert_ok();
 
+    // An offline method confirms at the standard success page, which shows the order checkout
+    // flashed: the URL carries no buy now token.
     let next = shopper.place_order().await;
-    assert!(next.contains("/checkout/onepage/success"), "{next}");
-    assert!(next.contains("buy_now="), "checkout keeps the buy now token: {next}");
+    assert!(next.ends_with("/checkout/onepage/success"), "{next}");
+    assert!(!next.contains("buy_now="), "{next}");
 
     let placed = orders().await?;
     assert_eq!(placed.len(), 1);
@@ -108,6 +111,24 @@ async fn a_product_bought_now_is_paid_by_transfer(app: Application) -> laravel::
 
     shopper.submit().await;
     assert_eq!(orders().await?.len(), 1, "a repeated buy now places no second order");
+
+    // The basket the shopper filled before buying now is left as it was.
+    let basket = CartItem::query()
+        .filter(CartItem::product_id.eq(basket_product.id))
+        .get()
+        .await?;
+    assert_eq!(basket.len(), 1, "the basket keeps its product");
+    let basket_cart = Cart::find_or_fail(basket[0].cart_id).await?;
+    assert_eq!(basket_cart.is_active, Some(true));
+    assert_ne!(basket_cart.is_buy_now, Some(true));
+    assert!(
+        Order::query()
+            .filter(Order::cart_id.eq(Some(basket_cart.id as i32)))
+            .first()
+            .await?
+            .is_none(),
+        "the basket became no order"
+    );
 
     Ok(())
 }

@@ -1,13 +1,17 @@
 //! The storefront the tests shop in: the core and this plugin only, on PostgreSQL, products
 //! created through the admin catalog, guests who check out through the storefront's API, and an
-//! admin who places orders in the panel.
+//! admin who places orders in the panel. The core ships no payment method; where a test needs a
+//! second one, [`OtherMethodProvider`] registers a test-only offline method next to the plugin.
 
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 
 use laravel::Application;
+use laravel::container::{Container, Registrar};
+use laravel::foundation::ServiceProvider;
 use laravel::model::create;
 use laravel::testing::prelude::*;
 use laravel::testing::{TestRequest, TestResponse};
+use rusty_register::checkout::cart::Cart as CheckoutCart;
 use rusty_register::http::auth;
 use rusty_register::models::checkout::Cart;
 use rusty_register::models::core::CoreConfig;
@@ -15,6 +19,7 @@ use rusty_register::models::customer::{Customer, CustomerAddress};
 use rusty_register::models::product::{Product, ProductDownloadableLink, ProductDownloadableLinkTranslation};
 use rusty_register::models::sales::{Invoice, Order, OrderTransaction};
 use rusty_register::models::user::Admin;
+use rusty_register::payment::gateways::{self, Gateway, GatewayFuture, Listing};
 use rusty_register::support::{core, routes};
 use rusty_register_money_transfer::MoneyTransferServiceProvider;
 use serde_json::{Value, json};
@@ -27,6 +32,70 @@ pub fn storefront(envs: &[(&str, &str)]) -> Application {
     rusty_register::testing::configure()
         .with_providers(|providers| {
             providers.add(MoneyTransferServiceProvider);
+        })
+        .with_envs(
+            envs.iter()
+                .map(|(name, value)| ((*name).to_owned(), (*value).to_owned())),
+        )
+        .create()
+}
+
+/// The code of the test-only method [`OtherMethodProvider`] registers.
+pub const OTHER: &str = "testoffline";
+
+/// A second offline method, registered only in the tests, so they can check the plugin next to
+/// another method without depending on another plugin: always available for a cart, confirmed at
+/// the storefront's success page, and declared offline like the plugin's own.
+pub struct OtherMethodProvider;
+
+impl ServiceProvider for OtherMethodProvider {
+    fn register(&self, app: &mut Registrar) {
+        gateways::register(app, Arc::new(OtherMethod));
+    }
+
+    async fn boot(&self, _: &Container) -> laravel::Result<()> {
+        rusty_register::support::core::config::set(
+            &format!("payment_methods.{OTHER}"),
+            json!({ "title": "Test offline", "offline": true }),
+        );
+
+        Ok(())
+    }
+}
+
+struct OtherMethod;
+
+impl Gateway for OtherMethod {
+    fn code(&self) -> &str {
+        OTHER
+    }
+
+    fn is_available<'a>(&'a self, cart: &'a CheckoutCart) -> GatewayFuture<'a, bool> {
+        Box::pin(async move { Ok(cart.get_cart().await?.is_some()) })
+    }
+
+    fn listing(&self) -> GatewayFuture<'_, Listing> {
+        Box::pin(async move {
+            Ok(Listing {
+                title: "Test offline".into(),
+                description: "A method of the tests".into(),
+                image: String::new(),
+                sort: 1,
+            })
+        })
+    }
+
+    fn checkout_redirect<'a>(&'a self, _: &'a Order) -> GatewayFuture<'a, String> {
+        Box::pin(async move { routes::url("shop.checkout.onepage.success", Vec::new()) })
+    }
+}
+
+/// A storefront with `envs` set and the test-only [`OtherMethodProvider`] beside the plugin.
+pub fn storefront_with_other(envs: &[(&str, &str)]) -> Application {
+    rusty_register::testing::configure()
+        .with_providers(|providers| {
+            providers.add(MoneyTransferServiceProvider);
+            providers.add(OtherMethodProvider);
         })
         .with_envs(
             envs.iter()
@@ -52,6 +121,23 @@ pub fn enabled() -> Application {
 /// Enabled without any transfer instructions.
 pub fn without_instructions() -> Application {
     storefront(&[("MONEY_TRANSFER_ENABLED", "true")])
+}
+
+/// Enabled like [`enabled`], beside the test-only method.
+pub fn enabled_with_other() -> Application {
+    storefront_with_other(&[
+        ("MONEY_TRANSFER_ENABLED", "true"),
+        ("MONEY_TRANSFER_TITLE", "Bank transfer"),
+        ("MONEY_TRANSFER_MAILING_ADDRESS", INSTRUCTIONS),
+    ])
+}
+
+/// Disabled like [`disabled`], beside the test-only method.
+pub fn disabled_with_other() -> Application {
+    storefront_with_other(&[
+        ("MONEY_TRANSFER_ENABLED", "false"),
+        ("MONEY_TRANSFER_MAILING_ADDRESS", INSTRUCTIONS),
+    ])
 }
 
 /// Explicitly disabled, though the instructions are set.

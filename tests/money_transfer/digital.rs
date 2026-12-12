@@ -14,11 +14,12 @@ async fn a_virtual_product_is_paid_by_transfer(app: Application) -> laravel::Res
     let product = product(&app, "virtual", "30.00").await?;
     let shopper = Shopper::new(&app);
 
+    // A cart that does not ship goes straight from the address to the payment step.
     let listed = shopper.checkout_with(&product, CODE).await?;
-    assert!(listed.iter().any(|code| code == CODE), "{listed:?}");
-    assert!(
-        !listed.iter().any(|code| code == "cashondelivery"),
-        "cash on delivery needs a product that ships: {listed:?}"
+    assert_eq!(
+        listed,
+        [CODE],
+        "the plugin's method, and nothing the core would add: {listed:?}"
     );
 
     let next = shopper.place_order().await;
